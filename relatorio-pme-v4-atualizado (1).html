@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Automação IA · PME E-commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Epilogue:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EC;
+  --ink: #111318;
+  --ink2: #2C3040;
+  --muted: #6B6F7E;
+  --border: #D8D3C8;
+  --gold: #96700A;
+  --gold-bg: #FBF6E8;
+  --gold-border: #D4AF60;
+  --green: #1A5C3A;
+  --green-bg: #EAF4EE;
+  --red: #8B1A1A;
+  --red-bg: #FAF0F0;
+  --blue: #1A3A6B;
+  --blue-bg: #EEF2FA;
+  --white: #FFFFFF;
+  --mono: 'JetBrains Mono', monospace;
+  --body: 'Epilogue', sans-serif;
+  --display: 'Bebas Neue', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--body); background:var(--bg); color:var(--ink); font-size:13.5px; line-height:1.65; }
+
+/* MASTHEAD */
+.masthead {
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 44px 56px 40px;
+  gap: 24px;
+}
+.mast-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #888EA0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.mast-title {
+  font-family: var(--display);
+  font-size: clamp(48px, 6vw, 76px);
+  color: #FFFFFF;
+  line-height: 0.95;
+  letter-spacing: 1px;
+}
+.mast-title span { color: #C8960A; }
+.mast-sub {
+  margin-top: 14px;
+  color: #7A8099;
+  font-size: 13px;
+  max-width: 480px;
+}
+.mast-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  min-width: 180px;
+}
+.kpi-row-item { border-top: 1px solid #2A2F40; padding: 10px 0 10px; }
+.kpi-row-item:last-child { border-bottom: 1px solid #2A2F40; }
+.kpi-v { font-family: var(--display); font-size: 30px; color: #C8960A; line-height: 1; }
+.kpi-l { font-family: var(--mono); font-size: 9px; color: #666D80; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+/* BODY CONTAINER */
+.body { max-width: 1040px; margin: 0 auto; padding: 0 56px 80px; }
+
+/* SECTION */
+.section { margin-top: 56px; }
+.sec-bar {
+  display: flex; align-items: center; gap: 16px;
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+  margin-bottom: 24px;
+}
+.sec-code {
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--border); padding: 2px 8px;
+}
+.sec-name {
+  font-family: var(--display); font-size: 22px; letter-spacing: 1px; color: var(--ink);
+}
+
+/* EXEC SUMMARY */
+.exec-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 32px 36px;
+}
+.exec-box p { color: var(--ink2); margin-bottom: 14px; font-size: 14px; line-height: 1.75; }
+.exec-box p:last-child { margin-bottom: 0; }
+.exec-box strong { color: var(--ink); }
+.kpi-bullets {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  padding: 18px 24px;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+}
+.kpi-bullet {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--ink2);
+}
+.kpi-bullet::before { content: '◆'; color: var(--gold); font-size: 9px; flex-shrink:0; margin-top: 4px; }
+.kpi-bullet strong { color: var(--ink); }
+
+/* TABLE */
+.tbl-outer { overflow-x: auto; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead tr { background: var(--ink); }
+thead th {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #C8960A;
+  padding: 11px 13px; text-align: left; white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(odd) { background: var(--white); }
+tbody tr:nth-child(even) { background: #FAFAF7; }
+tbody tr:hover { background: var(--gold-bg); }
+tbody td { padding: 12px 13px; vertical-align: top; color: var(--ink2); }
+tbody td:first-child { font-weight: 600; color: var(--ink); }
+.chip {
+  display: inline-block; font-family: var(--mono); font-size: 9px;
+  padding: 2px 7px; letter-spacing: 0.5px; white-space: nowrap;
+}
+.chip-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(139,26,26,0.25); }
+.chip-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+.chip-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(26,92,58,0.25); }
+.chip-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(26,58,107,0.25); }
+td.green { color: var(--green); font-weight: 600; font-family: var(--mono); font-size: 12px; }
+td.mono { font-family: var(--mono); }
+
+/* PLANO */
+.plano { display: flex; flex-direction: column; gap: 0; }
+.plano-row {
+  display: grid; grid-template-columns: 68px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.plano-row:last-child { border-bottom: none; }
+.plano-n-col {
+  border-right: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 22px 0 22px;
+}
+.plano-n {
+  font-family: var(--display); font-size: 36px; color: var(--border); line-height: 1;
+}
+.plano-body { padding: 22px 28px; }
+.plano-meta {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 7px; flex-wrap: wrap;
+}
+.plano-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.plano-desc { font-size: 13px; color: var(--muted); }
+.owner {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.8px;
+  padding: 2px 7px; background: var(--blue-bg); color: var(--blue);
+  border: 1px solid rgba(26,58,107,0.2);
+  text-transform: uppercase;
+}
+.prazo {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.8px;
+  padding: 2px 7px; background: var(--gold-bg); color: var(--gold);
+  border: 1px solid var(--gold-border);
+}
+
+/* RISKS */
+.risks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.risk-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+  padding: 22px 24px;
+}
+.risk-card.control { border-top-color: var(--green); }
+.risk-tag { font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; }
+.risk-tag.r { color: var(--red); }
+.risk-tag.g { color: var(--green); }
+.risk-title { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.risk-desc { font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.6; }
+.risk-mit { font-size:12.5px; color:var(--green); display:flex; gap:8px; font-weight:500; line-height:1.6; }
+.risk-mit::before { content:'→'; flex-shrink:0; font-weight:800; }
+
+/* DIVIDER */
+.divider { height:1px; background:var(--border); margin-top:56px; }
+
+@media(max-width:700px){
+  .masthead { grid-template-columns:1fr; padding:32px 24px 28px; }
+  .mast-kpis { text-align:left; flex-direction:row; flex-wrap:wrap; }
+  .body { padding:0 24px 60px; }
+  .kpi-bullets { grid-template-columns:1fr; }
+  .risks { grid-template-columns:1fr; }
+  .tbl-outer { font-size:11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div>
+    <div class="mast-eyebrow">Plano Estratégico · Transformação Digital · PME E-commerce</div>
+    <div class="mast-title">AUTOMAÇÃO<br>COM <span>IA</span><br>GENERATIVA</div>
+    <div class="mast-sub">Diagnóstico operacional e roadmap de 90 dias para elevação de produtividade via ferramentas de IA acessíveis. Faturamento R$ 2M/ano · 15 colaboradores.</div>
+  </div>
+  <div class="mast-kpis">
+    <div class="kpi-row-item">
+      <div class="kpi-v">43h</div>
+      <div class="kpi-l">economizadas / semana</div>
+    </div>
+    <div class="kpi-row-item">
+      <div class="kpi-v">–75%</div>
+      <div class="kpi-l">erros em pedidos</div>
+    </div>
+    <div class="kpi-row-item">
+      <div class="kpi-v">R$57k</div>
+      <div class="kpi-l">valor gerado / 6 meses</div>
+    </div>
+    <div class="kpi-row-item">
+      <div class="kpi-v">R$320</div>
+      <div class="kpi-l">custo mensal total</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- 01 RESUMO EXECUTIVO -->
+  <div class="section">
+    <div class="sec-bar">
+      <div class="sec-code">01 / 04</div>
+      <div class="sec-name">RESUMO EXECUTIVO</div>
+    </div>
+    <div class="exec-box">
+      <p>A operação atual despende <strong>53 horas semanais em atividades manuais repetitivas</strong> — relatórios de estoque e vendas (25h), atendimento padronizado a clientes (18h) e projeções de demanda (10h). Somadas a uma taxa de erro de 6–8% no processamento de pedidos, essas ineficiências comprometem diretamente a margem operacional e a capacidade de escala da empresa.</p>
+      <p>A implementação de automação com <strong>IA generativa de baixo custo</strong> (Google Workspace, Tidio, Airtable, Make.com e ChatGPT API) permite endereçar os quatro principais gargalos em um ciclo de 90 dias, com custo total estimado de <strong>R$ 320/mês</strong> e retorno sobre investimento positivo já no segundo mês de operação.</p>
+      <div class="kpi-bullets">
+        <div class="kpi-bullet"><strong>43h/semana</strong> liberadas de trabalho operacional</div>
+        <div class="kpi-bullet"><strong>R$ 57.000</strong> em valor projetado nos primeiros 6 meses</div>
+        <div class="kpi-bullet"><strong>–75%</strong> na taxa de erro em pedidos (de 7% para ~2%)</div>
+        <div class="kpi-bullet"><strong>R$ 320/mês</strong> custo total consolidado das ferramentas</div>
+        <div class="kpi-bullet"><strong>Sem CAPEX</strong> — todas as soluções em modelo SaaS</div>
+        <div class="kpi-bullet"><strong>90 dias</strong> para conclusão do ciclo de implementação</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 RECOMENDAÇÕES -->
+  <div class="section">
+    <div class="sec-bar">
+      <div class="sec-code">02 / 04</div>
+      <div class="sec-name">RECOMENDAÇÕES PRIORITÁRIAS</div>
+    </div>
+    <div class="tbl-outer">
+    <table>
+      <thead>
+        <tr>
+          <th>Tarefa</th>
+          <th>Justificativa de Prioridade</th>
+          <th>Solução IA</th>
+          <th>Passos de Implementação</th>
+          <th>Custo/Mês</th>
+          <th>Ganhos Projetados</th>
+          <th>Viabilidade PME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Relatórios automáticos de estoque e vendas</td>
+          <td>25h/semana eliminadas; maior volume de tempo manual identificado. Impacto imediato em capacidade operacional.</td>
+          <td class="mono"><span class="chip chip-gold">Google Sheets</span><br><span class="chip chip-blue">Apps Script</span></td>
+          <td style="font-size:11.5px; line-height:1.7;">
+            1. Migrar planilhas Excel → Google Sheets<br>
+            2. Script Apps Script para consolidação diária<br>
+            3. Envio automático por e-mail às 7h
+          </td>
+          <td class="green">R$ 0</td>
+          <td style="font-size:12px;">
+            <span class="chip chip-green">20h/sem economizadas</span><br><br>
+            R$ 18.000 em 6 meses*
+          </td>
+          <td style="font-size:12px; color:#555;">Ferramenta já conhecida pela equipe. Curva de adoção mínima. Setup em 4–6h.</td>
+        </tr>
+        <tr style="background:#FDFAF2;">
+          <td>Atendimento automatizado (WhatsApp / e-mail)<br><span style="font-size:11px; color:var(--muted); font-weight:400;">↳ 34% do tempo manual total</span></td>
+          <td>18h/semana em respostas padronizadas (status de pedidos, frete, trocas). WhatsApp responde por +60% das interações em e-commerces BR. Deflexão de 70% sem perda de qualidade percebida — ROI positivo em 30 dias.</td>
+          <td class="mono">
+            <span class="chip chip-gold">Tidio</span><br>
+            <span class="chip chip-blue">ChatGPT API</span><br>
+            <span style="font-size:10px; color:var(--muted);">+ Lyro AI (add-on)</span>
+          </td>
+          <td style="font-size:11.5px; line-height:1.8;">
+            1. Mapear 15–20 FAQs via histórico WhatsApp/e-mail<br>
+            2. Criar fluxos visuais no Tidio (drag-and-drop, no-code)<br>
+            3. Ativar Lyro AI ou conectar OpenAI API diretamente<br>
+            <span style="color:var(--muted); font-size:10.5px;">Setup: 10–20h total · Validação: 5–7 dias em produção</span>
+          </td>
+          <td>
+            <span class="green" style="font-family:var(--mono);">R$ 150–200</span>
+            <div style="font-size:10.5px; color:var(--muted); margin-top:4px; line-height:1.5;">
+              Starter: R$ 120–150/mês<br>
+              Lyro AI add-on: +R$ 195<br>
+              <span style="color:#B8860B;">Volume real: até R$ 350/mês</span>
+            </div>
+          </td>
+          <td style="font-size:12px;">
+            <span class="chip chip-green">14h/sem economizadas</span><br><br>
+            R$ 15.000 em 6 meses*<br>
+            <span style="font-size:11px; color:var(--muted);">Payback: mês 1<br>Ganho líquido 6m: ~R$ 10–12k</span>
+          </td>
+          <td style="font-size:12px; color:#555;">No-code completo. Suporte PT-BR. Integração nativa WhatsApp Business API e Shopify/WooCommerce. Conformidade LGPD. Plano free para proof-of-concept antes de qualquer investimento.</td>
+        </tr>
+        <tr>
+          <td>Validação automática de pedidos</td>
+          <td>Taxa de erro 6–8% gera retrabalho, trocas e churn. Cada 1% de erro em R$ 160k/mês = R$ 1.600 de custo direto.</td>
+          <td class="mono"><span class="chip chip-gold">Airtable</span><br><span class="chip chip-blue">Make.com</span></td>
+          <td style="font-size:11.5px; line-height:1.7;">
+            1. Criar base de pedidos no Airtable (free)<br>
+            2. Automação Make.com para validar campos<br>
+            3. Alertas automáticos para inconsistências
+          </td>
+          <td class="green">R$ 80–120</td>
+          <td style="font-size:12px;">
+            <span class="chip chip-green">–75% em erros</span><br><br>
+            R$ 12.000 em 6 meses*
+          </td>
+          <td style="font-size:12px; color:#555;">Airtable free suporta até 1.000 registros/base — suficiente para o volume atual da operação.</td>
+        </tr>
+        <tr>
+          <td>Previsão de demanda assistida por IA</td>
+          <td>10h/semana em projeções manuais com alta margem de erro. Rupturas e excessos de estoque impactam caixa e fulfillment.</td>
+          <td class="mono"><span class="chip chip-gold">Looker Studio</span><br><span class="chip chip-blue">ChatGPT</span></td>
+          <td style="font-size:11.5px; line-height:1.7;">
+            1. Exportar histórico de 12 meses de vendas<br>
+            2. Análise de sazonalidade via ChatGPT<br>
+            3. Dashboard mensal no Looker Studio (free)
+          </td>
+          <td class="green">R$ 0</td>
+          <td style="font-size:12px;">
+            <span class="chip chip-green">8h/sem economizadas</span><br><br>
+            R$ 8.000 em 6 meses*
+          </td>
+          <td style="font-size:12px; color:#555;">Custo zero. Implementável pelo próprio CEO em 2–3 sessões de trabalho com dados históricos.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:10px; font-family:var(--mono); font-size:10px; color:var(--muted);">* Estimativa conservadora: R$ 50/h custo operacional. Inclui custo evitado + receita adicional por menor ruptura de estoque e churn reduzido. &nbsp;|&nbsp; ** Custo Tidio pode escalar até R$ 350/mês com volume real de 200–500 interações/dia; plano free (50 conv./mês) cobre fase de validação sem investimento.</p>
+  </div>
+
+
+  <!-- 02b TIDIO DEEP DIVE -->
+  <div class="section">
+    <div class="sec-bar">
+      <div class="sec-code">02b</div>
+      <div class="sec-name">DETALHAMENTO TÉCNICO — ATENDIMENTO AUTOMATIZADO</div>
+    </div>
+
+    <!-- Context bar -->
+    <div style="background:var(--ink); color:#9BA8C0; padding:16px 24px; font-size:12.5px; display:flex; gap:32px; flex-wrap:wrap; margin-bottom:20px;">
+      <span><span style="color:#C8960A; font-family:var(--mono); font-size:10px; letter-spacing:1px;">VOLUME ·</span> 18h/semana · 34% do tempo manual total</span>
+      <span><span style="color:#C8960A; font-family:var(--mono); font-size:10px; letter-spacing:1px;">META ·</span> 70% de deflexão automatizada</span>
+      <span><span style="color:#C8960A; font-family:var(--mono); font-size:10px; letter-spacing:1px;">ROI ·</span> Positivo em 30 dias</span>
+      <span><span style="color:#C8960A; font-family:var(--mono); font-size:10px; letter-spacing:1px;">LGPD ·</span> Compliant (dados UE/BR)</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+      <!-- Recursos Tidio -->
+      <div style="background:var(--white); border:1px solid var(--border); border-top:3px solid var(--gold); padding:22px 24px;">
+        <div style="font-family:var(--mono); font-size:9px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px;">Recursos-Chave Tidio 2026</div>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div style="font-size:13px; color:var(--ink2); display:flex; gap:10px;"><span style="color:var(--gold); font-weight:700; flex-shrink:0;">◆</span><span><strong style="color:var(--ink);">Chatbots híbridos:</strong> Fluxos visuais drag-and-drop + IA generativa via Lyro AI (GPT-4o) para respostas contextuais em tempo real.</span></div>
+          <div style="font-size:13px; color:var(--ink2); display:flex; gap:10px;"><span style="color:var(--gold); font-weight:700; flex-shrink:0;">◆</span><span><strong style="color:var(--ink);">Canais integrados:</strong> WhatsApp Business API (oficial), e-mail, site (widget), Facebook Messenger e Instagram.</span></div>
+          <div style="font-size:13px; color:var(--ink2); display:flex; gap:10px;"><span style="color:var(--gold); font-weight:700; flex-shrink:0;">◆</span><span><strong style="color:var(--ink);">E-commerce nativo:</strong> Integrações Shopify e WooCommerce para puxar dados de pedidos em tempo real (ex.: "Pedido #123 chega em 3 dias via Correios").</span></div>
+          <div style="font-size:13px; color:var(--ink2); display:flex; gap:10px;"><span style="color:var(--gold); font-weight:700; flex-shrink:0;">◆</span><span><strong style="color:var(--ink);">Analytics:</strong> Taxa de resolução, tempo médio de resposta, análise de sentimentos e relatórios de desempenho por canal.</span></div>
+          <div style="font-size:13px; color:var(--ink2); display:flex; gap:10px;"><span style="color:var(--gold); font-weight:700; flex-shrink:0;">◆</span><span><strong style="color:var(--ink);">Multilingual PT-BR:</strong> Modelo treinado em português coloquial, reduzindo erros culturais comuns em chatbots genéricos.</span></div>
+        </div>
+      </div>
+
+      <!-- Estrutura de custos -->
+      <div style="background:var(--white); border:1px solid var(--border); border-top:3px solid var(--blue); padding:22px 24px;">
+        <div style="font-family:var(--mono); font-size:9px; color:var(--blue); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px;">Estrutura de Custos Detalhada</div>
+        <table style="width:100%; font-size:12px; border-collapse:collapse;">
+          <thead>
+            <tr style="background:var(--blue-bg);">
+              <th style="padding:7px 10px; text-align:left; font-family:var(--mono); font-size:9px; color:var(--blue); letter-spacing:1px;">Componente</th>
+              <th style="padding:7px 10px; text-align:right; font-family:var(--mono); font-size:9px; color:var(--blue); letter-spacing:1px;">Custo/Mês</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px 10px; color:var(--ink2);">Tidio Starter Plan</td>
+              <td style="padding:8px 10px; text-align:right; color:var(--green); font-family:var(--mono); font-weight:600;">R$ 120–150</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border); background:#FAFAF7;">
+              <td style="padding:8px 10px; color:var(--ink2);">Add-on Lyro AI (300+ interações)</td>
+              <td style="padding:8px 10px; text-align:right; color:var(--muted); font-family:var(--mono);">+R$ 195</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px 10px; color:var(--ink2);">ChatGPT API (~500 interações/mês)</td>
+              <td style="padding:8px 10px; text-align:right; color:var(--muted); font-family:var(--mono);">+R$ 50–100</td>
+            </tr>
+            <tr style="border-bottom:2px solid var(--border); background:var(--gold-bg);">
+              <td style="padding:8px 10px; color:var(--ink); font-weight:700;">Total — Fase de Escala</td>
+              <td style="padding:8px 10px; text-align:right; color:var(--gold); font-family:var(--mono); font-weight:700;">R$ 250–350</td>
+            </tr>
+            <tr>
+              <td style="padding:8px 10px; color:var(--green); font-size:11px;">Plano free (proof-of-concept)</td>
+              <td style="padding:8px 10px; text-align:right; color:var(--green); font-family:var(--mono); font-weight:700;">R$ 0</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:10.5px; color:var(--muted); margin-top:10px; font-style:italic;">Recomendação: iniciar com plano free (50 conv./mês) para validação. Migrar para Starter somente após confirmar deflexão &gt;50% em produção.</p>
+      </div>
+
+    </div>
+
+    <!-- Alternativas de mercado -->
+    <div style="margin-top:16px; background:var(--white); border:1px solid var(--border); padding:18px 24px;">
+      <div style="font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:12px;">Comparativo de Alternativas 2026</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; font-size:12.5px;">
+        <div style="padding:12px 14px; border:1px solid var(--gold-border); background:var(--gold-bg);">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Tidio <span style="font-family:var(--mono); font-size:9px; color:var(--gold);">RECOMENDADO</span></div>
+          <div style="color:var(--muted);">R$ 120–350/mês · IA nativa + multichannel + e-commerce integrado</div>
+        </div>
+        <div style="padding:12px 14px; border:1px solid var(--border);">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">ManyChat</div>
+          <div style="color:var(--muted);">R$ 100–300/mês · Forte em Instagram/WhatsApp, menor IA generativa nativa</div>
+        </div>
+        <div style="padding:12px 14px; border:1px solid var(--border);">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Zenvia</div>
+          <div style="color:var(--muted);">R$ 200–500/mês · Foco 100% BR, suporte local, menor flexibilidade de IA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 PLANO 90 DIAS -->
+  <div class="section">
+    <div class="sec-bar">
+      <div class="sec-code">03 / 05</div>
+      <div class="sec-name">PLANO DE AÇÃO — 90 DIAS</div>
+    </div>
+    <div class="plano">
+
+      <div class="plano-row">
+        <div class="plano-n-col"><div class="plano-n">01</div></div>
+        <div class="plano-body">
+          <div class="plano-meta">
+            <span class="prazo">Dias 1–10</span>
+            <span class="owner">Owner: CEO</span>
+          </div>
+          <div class="plano-title">Auditoria de dados e padronização das bases operacionais</div>
+          <div class="plano-desc">Mapear e consolidar todas as planilhas de estoque, vendas e pedidos no Google Sheets. Eliminar duplicatas, padronizar nomenclaturas e definir campos obrigatórios. Nenhuma automação deve ser ativada antes dessa etapa estar validada — dados inconsistentes amplificam, não reduzem, a taxa de erro.</div>
+        </div>
+      </div>
+
+      <div class="plano-row">
+        <div class="plano-n-col"><div class="plano-n">02</div></div>
+        <div class="plano-body">
+          <div class="plano-meta">
+            <span class="prazo">Dias 10–20</span>
+            <span class="owner">Owner: CEO / Operações</span>
+          </div>
+          <div class="plano-title">Implementação do relatório automático diário de estoque e vendas</div>
+          <div class="plano-desc">Configurar script Google Apps Script para consolidação e envio automatizado às 7h. Validar por 5 dias consecutivos antes de desativar o processo manual. Essa entrega é a vitória rápida que demonstra viabilidade ao time e justifica a continuidade do programa.</div>
+        </div>
+      </div>
+
+      <div class="plano-row">
+        <div class="plano-n-col"><div class="plano-n">03</div></div>
+        <div class="plano-body">
+          <div class="plano-meta">
+            <span class="prazo">Dias 20–35</span>
+            <span class="owner">Owner: Atendimento</span>
+          </div>
+          <div class="plano-title">Deploy do chatbot de atendimento no WhatsApp e e-mail</div>
+          <div class="plano-desc">Levantar as 20 perguntas mais frequentes, configurar fluxos no Tidio e integrar com ChatGPT API para respostas contextuais. Escalar para atendimento humano exclusivamente casos de reclamações, trocas complexas ou clientes VIP. Meta: deflexão de 70% no volume de atendimento manual.</div>
+        </div>
+      </div>
+
+      <div class="plano-row">
+        <div class="plano-n-col"><div class="plano-n">04</div></div>
+        <div class="plano-body">
+          <div class="plano-meta">
+            <span class="prazo">Dias 35–65</span>
+            <span class="owner">Owner: Estoque / Operações</span>
+          </div>
+          <div class="plano-title">Ativação da validação automática de pedidos via Airtable + Make.com</div>
+          <div class="plano-desc">Migrar fluxo de pedidos para Airtable e configurar automações Make.com para checagem de campos obrigatórios, disponibilidade de estoque e alertas de inconsistência antes do despacho. Definir SLA de resposta para alertas. Meta: reduzir taxa de erro de 7% para abaixo de 2% até o final do mês 2.</div>
+        </div>
+      </div>
+
+      <div class="plano-row">
+        <div class="plano-n-col"><div class="plano-n">05</div></div>
+        <div class="plano-body">
+          <div class="plano-meta">
+            <span class="prazo">Dias 65–90</span>
+            <span class="owner">Owner: CEO / Compras</span>
+          </div>
+          <div class="plano-title">Dashboard de previsão de demanda e revisão de ROI do programa</div>
+          <div class="plano-desc">Lançar dashboard Looker Studio com projeções de demanda assistidas por IA. Consolidar métricas reais vs. projetadas — horas economizadas, taxa de erro, NPS e variação de receita. Documentar case para justificar próximo ciclo de automações e apresentar resultado ao conselho ou investidores.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 04 RISCOS -->
+  <div class="section">
+    <div class="sec-bar">
+      <div class="sec-code">04 / 05 — 05 / 05</div>
+      <div class="sec-name">RISCOS E CONTROLES</div>
+    </div>
+    <div class="risks">
+      <div class="risk-card">
+        <div class="risk-tag r">Risco Operacional — Crítico</div>
+        <div class="risk-title">Qualidade insuficiente dos dados de partida</div>
+        <div class="risk-desc">Planilhas inconsistentes no Excel resultarão em automações com saída incorreta. É a causa mais comum de falha em projetos de IA em PMEs sem equipe técnica dedicada.</div>
+        <div class="risk-mit">Reservar a Semana 1 exclusivamente para auditoria. Nenhum sistema de automação é ativado antes da validação formal das bases de dados pelo CEO.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag r">Risco de Adoção — Alto</div>
+        <div class="risk-title">Resistência da equipe e retorno a processos manuais</div>
+        <div class="risk-desc">Sem engajamento do time, ferramentas são subutilizadas e o ROI projetado não se realiza. Equipes tendem a retornar ao familiar em ausência de acompanhamento estruturado.</div>
+        <div class="risk-mit">Designar 1 "líder de automação" por área com responsabilidade formal sobre os KPIs de adoção. Incluir uso correto nas metas mensais de performance.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag r">Risco Técnico — Médio</div>
+        <div class="risk-title">Indisponibilidade de APIs externas sem plano de contingência</div>
+        <div class="risk-desc">Dependência de ChatGPT API, Make.com e Zapier sem fallback documentado pode paralisar operações críticas em caso de instabilidade do provedor.</div>
+        <div class="risk-mit">Documentar processo manual de contingência para cada automação crítica antes da ativação. Configurar alertas automáticos por e-mail para falhas de execução.</div>
+      </div>
+      <div class="risk-card control">
+        <div class="risk-tag g">Fator de Viabilidade — Confirmado</div>
+        <div class="risk-title">Plausibilidade do plano para PME com recursos limitados</div>
+        <div class="risk-desc">Análise crítica: o tempo real de setup para uma PME sem equipe técnica pode ser 2× maior do que o estimado. Integrações entre plataformas raramente operam sem ajustes na primeira configuração.</div>
+        <div class="risk-mit" style="color: var(--green);">Alocar R$ 1.000–1.500 para um freelancer técnico no setup inicial. Com projeção conservadora de R$ 57.000 em 6 meses, o ROI do investimento de implementação supera 3.700%.</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-tag r">Risco de Qualidade — Chatbot</div>
+        <div class="risk-title">Respostas imprecisas ou alucinações da IA no atendimento</div>
+        <div class="risk-desc">ChatGPT API pode gerar respostas incorretas sobre prazos, trocas ou políticas da empresa, comprometendo a experiência do cliente e criando passivos operacionais.</div>
+        <div class="risk-mit">Prompts estruturados com restrições explícitas (ex.: "responda apenas com base nas políticas abaixo"). Fallback automático para humano sempre que confiança da resposta for baixa. Monitorar taxa de resolução — meta mínima: 70%.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag r">Risco Financeiro — Escalada de Custos</div>
+        <div class="risk-title">Custo de tokens API cresce com volume sem controle</div>
+        <div class="risk-desc">Com crescimento da operação (ex.: faturamento atingindo R$ 3M+), o custo do Tidio pode escalar para R$ 3.700+/mês no plano Custom, pressionando margem operacional.</div>
+        <div class="risk-mit">Definir limite mensal de tokens na OpenAI API. Priorizar respostas a partir de base de conhecimento pré-definida antes de acionar IA generativa. Revisar custo vs. deflexão a cada 30 dias.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+</div>
+</body>
+</html>
